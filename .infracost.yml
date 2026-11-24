@@ -1,4 +1,14 @@
 version: 0.1
+
 projects:
-  - path: terraform/
-    name: root-infrastructure
+  - path: terraform/environments/production
+    name: aws-production
+    usage_file: infracost-usage.yml
+    terraform_vars:
+      environment: production
+
+  - path: terraform/environments/staging
+    name: aws-staging
+    usage_file: infracost-usage.yml
+    terraform_vars:
+      environment: staging

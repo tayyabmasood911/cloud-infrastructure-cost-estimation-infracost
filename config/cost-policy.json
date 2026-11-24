@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "maxMonthlyBudget": 1500.0,
+  "maxDiffPercent": 20.0,
+  "maxDiffAbsolute": 200.0,
+  "alertWebhookEnabled": true,
+  "environmentThresholds": {
+    "aws-production": {
+      "maxMonthlyCost": 1200.0,
+      "maxDiffAbsolute": 150.0
+    },
+    "aws-staging": {
+      "maxMonthlyCost": 400.0,
+      "maxDiffAbsolute": 50.0
+    }
+  }
+}

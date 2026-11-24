@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="finopsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="infracostGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="alertGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="720" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Subdued Grid -->
+  <g opacity="0.25">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200 M0 300 H1200 M0 360 H1200 M0 420 H1200 M0 480 H1200 M0 540 H1200 M0 600 H1200 M0 660 H1200" stroke="#f1f5f9" stroke-width="1" />
+    <path d="M100 0 V720 M200 0 V720 M300 0 V720 M400 0 V720 M500 0 V720 M600 0 V720 M700 0 V720 M800 0 V720 M900 0 V720 M1000 0 V720 M1100 0 V720" stroke="#f1f5f9" stroke-width="1" />
+  </g>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="1120" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="65" y="56" font-size="20" font-weight="700" fill="#0f172a">Cloud Infrastructure FinOps &amp; Cost Estimation with Infracost</text>
+  <text x="65" y="78" font-size="12" font-weight="500" fill="#64748b">Shift-Left FinOps • Infracost CLI • GitHub Actions Gate • Baseline Cost Diff • Budget Threshold Policy Guardrails</text>
+
+  <rect x="980" y="42" width="160" height="32" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+  <circle cx="995" cy="58" r="5" fill="#10b981" />
+  <text x="1008" y="62" font-size="11" font-weight="600" fill="#065f46">FinOps Policy Active</text>
+
+  <!-- Left: Developer Workflow & Pull Request -->
+  <rect x="40" y="112" width="310" height="526" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M40 112 h310 v40 H40 z" fill="#f8fafc" rx="12" />
+  <text x="60" y="138" font-size="14" font-weight="700" fill="#0f172a">1. GitOps / Developer Phase</text>
+
+  <!-- Git Commit / PR Card -->
+  <rect x="58" y="170" width="274" height="116" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="70" y="184" width="85" height="20" rx="4" fill="#0f172a" />
+  <text x="78" y="198" font-size="10" font-weight="700" fill="#ffffff">Pull Request</text>
+  <text x="165" y="198" font-size="11" font-weight="700" fill="#0f172a">feat/scale-eks-cluster</text>
+  <text x="70" y="224" font-size="10" fill="#475569">• Modified: terraform/environments/prod</text>
+  <text x="70" y="240" font-size="10" fill="#475569">• Added: 3x m5.large instances</text>
+  <text x="70" y="256" font-size="10" fill="#475569">• Scaled: Aurora PostgreSQL IOPS</text>
+  <text x="70" y="272" font-size="10" fill="#2563eb">• Target: Merge into main branch</text>
+
+  <!-- Infracost Config Card -->
+  <rect x="58" y="302" width="274" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="70" y="326" font-size="11" font-weight="700" fill="#0f172a">.infracost.yml Config</text>
+  <text x="70" y="346" font-size="10" fill="#475569">• Projects: production, staging</text>
+  <text x="70" y="362" font-size="10" fill="#475569">• Usage file: infracost-usage.yml</text>
+  <text x="70" y="378" font-size="10" fill="#475569">• Terraform workspace support</text>
+  <text x="70" y="394" font-size="9" fill="#16a34a">✓ Multi-project monorepo support</text>
+
+  <!-- Policy Spec Card -->
+  <rect x="58" y="428" width="274" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="70" y="452" font-size="11" font-weight="700" fill="#0f172a">cost-policy.json Guardrails</text>
+  <text x="70" y="472" font-size="10" fill="#475569">• maxMonthlyBudget: $1,500.00</text>
+  <text x="70" y="488" font-size="10" fill="#475569">• maxDiffAbsolute: +$100.00 / mo</text>
+  <text x="70" y="504" font-size="10" fill="#475569">• maxDiffPercent: +15.0%</text>
+  <text x="70" y="520" font-size="9" fill="#dc2626">! Hard CI block on critical violation</text>
+
+  <rect x="58" y="554" width="274" height="60" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="70" y="576" font-size="10" font-weight="700" fill="#1e40af">GitHub Actions Trigger</text>
+  <text x="70" y="594" font-size="9" fill="#1e3a8a">on: pull_request [opened, synchronize, reopened]</text>
+
+  <!-- Arrow Left to Center -->
+  <line x1="350" y1="375" x2="380" y2="375" stroke="#0284c7" stroke-width="3" />
+
+  <!-- Center: Infracost FinOps Pipeline Engine -->
+  <rect x="380" y="112" width="460" height="526" rx="12" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M380 112 h460 v40 H380 z" fill="#f0f9ff" rx="12" />
+  <text x="400" y="138" font-size="14" font-weight="700" fill="#0369a1">2. Infracost Shift-Left Analysis Engine</text>
+
+  <!-- Infracost CLI Execution -->
+  <rect x="400" y="166" width="420" height="110" rx="8" fill="#fafafa" stroke="#0284c7" stroke-width="1.2" />
+  <rect x="412" y="178" width="115" height="20" rx="4" fill="url(#infracostGrad)" />
+  <text x="420" y="192" font-size="10" font-weight="700" fill="#ffffff">Infracost Engine</text>
+  <text x="535" y="192" font-size="11" font-weight="700" fill="#0f172a">Parse Terraform AST</text>
+  <text x="412" y="218" font-size="10" fill="#475569">• Step A: Checkout base (main) -> infracost-base.json</text>
+  <text x="412" y="234" font-size="10" fill="#475569">• Step B: Checkout PR branch -> infracost-pr.json</text>
+  <text x="412" y="250" font-size="10" fill="#475569">• Step C: infracost diff --compare-to=base.json</text>
+  <text x="412" y="266" font-size="9" fill="#16a34a">✓ Real-time pricing lookup via Cloud Pricing API</text>
+
+  <!-- Cloud Pricing API Card -->
+  <rect x="400" y="290" width="420" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="415" y="312" font-size="11" font-weight="700" fill="#0f172a">Cloud Pricing API (Over 3M+ SKUs)</text>
+  <text x="415" y="332" font-size="10" fill="#475569">• AWS EC2 Instances, EBS IOPS, NAT Gateway Hourly &amp; Data</text>
+  <text x="415" y="348" font-size="10" fill="#475569">• AWS Aurora ACU Serverless v2 capacity units</text>
+  <text x="415" y="364" font-size="10" fill="#475569">• Data Transfer, Egress, S3 Lifecycle transition pricing</text>
+
+  <!-- Threshold Enforcement Script -->
+  <rect x="400" y="400" width="420" height="120" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2" />
+  <text x="415" y="424" font-size="12" font-weight="700" fill="#854d0e">Cost Threshold Policy Engine (cost-threshold-check.py)</text>
+  <text x="415" y="444" font-size="10" fill="#475569">• Evaluates absolute monthly cost delta ($)</text>
+  <text x="415" y="460" font-size="10" fill="#475569">• Evaluates relative percent spike (%) against baseline</text>
+  <text x="415" y="476" font-size="10" fill="#475569">• Checks overall total project budget limits</text>
+  <text x="415" y="496" font-size="10" font-weight="600" fill="#16a34a">Result: PASS (Within +$62.50 / +6.8% limit)</text>
+  <text x="415" y="510" font-size="9" fill="#854d0e">Emits exit code 0 to CI pipeline</text>
+
+  <!-- Usage File Integration -->
+  <rect x="400" y="534" width="420" height="88" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="415" y="556" font-size="11" font-weight="700" fill="#0f172a">Dynamic Usage Modeling (infracost-usage.yml)</text>
+  <text x="415" y="574" font-size="10" fill="#475569">• Monthly Egress: 500 GB</text>
+  <text x="415" y="590" font-size="10" fill="#475569">• S3 Put/Get Operations: 2,500,000 requests</text>
+  <text x="415" y="606" font-size="9" fill="#2563eb">✓ Converts variable serverless usage into predictable line items</text>
+
+  <!-- Arrow Center to Right -->
+  <line x1="840" y1="375" x2="870" y2="375" stroke="#059669" stroke-width="3" />
+
+  <!-- Right: PR Comment & FinOps Feedback -->
+  <rect x="870" y="112" width="290" height="526" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M870 112 h290 v40 H870 z" fill="#ecfdf5" rx="12" />
+  <text x="890" y="138" font-size="14" font-weight="700" fill="#065f46">3. Actionable FinOps Feedback</text>
+
+  <!-- Simulated GitHub Sticky Comment -->
+  <rect x="888" y="166" width="254" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="900" y="188" font-size="11" font-weight="700" fill="#0f172a">💰 Infracost Estimate on PR</text>
+  <line x1="888" y1="198" x2="1142" y2="198" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="900" y="216" font-size="10" font-weight="600" fill="#475569">Project: production</text>
+  <text x="900" y="232" font-size="10" fill="#475569">• Baseline: $412.50 / month</text>
+  <text x="900" y="248" font-size="10" fill="#475569">• New Estimate: $475.00 / month</text>
+  <text x="900" y="266" font-size="11" font-weight="700" fill="#16a34a">Delta: +$62.50 (+15.15%)</text>
+
+  <rect x="900" y="280" width="230" height="56" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="908" y="298" font-size="9" fill="#0f172a">+ 3x m5.large node group: +$45.00</text>
+  <text x="908" y="312" font-size="9" fill="#0f172a">+ 100GB gp3 EBS storage: +$8.00</text>
+  <text x="908" y="326" font-size="9" fill="#0f172a">+ NAT Gateway Egress: +$9.50</text>
+
+  <rect x="900" y="348" width="230" height="34" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1" />
+  <text x="910" y="368" font-size="10" font-weight="700" fill="#065f46">✅ Budget Policy: Approved</text>
+
+  <!-- FinOps Alert Hooks -->
+  <rect x="888" y="410" width="254" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="900" y="432" font-size="11" font-weight="700" fill="#0f172a">FinOps Webhook Alerts</text>
+  <text x="900" y="452" font-size="10" fill="#475569">• Slack #finops-alerts notification</text>
+  <text x="900" y="468" font-size="10" fill="#475569">• Engineering Lead notified on spikes</text>
+  <text x="900" y="484" font-size="10" fill="#475569">• Tagging compliance validation</text>
+  <text x="900" y="500" font-size="9" fill="#16a34a">✓ Zero cost surprise at billing time</text>
+
+  <!-- CI Status Pill -->
+  <rect x="888" y="530" width="254" height="92" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="900" y="552" font-size="11" font-weight="700" fill="#166534">CI Check: Status Passed</text>
+  <text x="900" y="572" font-size="10" fill="#15803d">• Cost Delta: Within threshold</text>
+  <text x="900" y="588" font-size="10" fill="#15803d">• PR checks green, safe to merge</text>
+  <text x="900" y="604" font-size="9" font-weight="600" fill="#166534">Automated FinOps Assurance</text>
+
+  <!-- Footer Specs -->
+  <rect x="40" y="656" width="1120" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="60" y="684" font-size="12" font-weight="700" fill="#0f172a">FinOps Framework Specs:</text>
+  <text x="260" y="684" font-size="12" fill="#475569">Infracost CLI &gt;= 0.10.30</text>
+  <text x="470" y="684" font-size="12" fill="#475569">• Dual Environment (Prod &amp; Staging)</text>
+  <text x="750" y="684" font-size="12" fill="#475569">• Python Budget Threshold Script</text>
+  <text x="1000" y="684" font-size="12" font-weight="600" fill="#059669">Zero-Surprise Spend</text>
+</svg>

@@ -1,0 +1,13 @@
+version: 0.1
+
+# Estimated dynamic monthly usage metrics
+aws_s3_bucket.data_lake:
+  monthly_standard_storage_gb: 500
+  monthly_put_requests: 250000
+  monthly_get_requests: 1500000
+
+aws_nat_gateway.nat:
+  monthly_data_processed_gb: 350
+
+aws_lb.app:
+  monthly_lcu: 10
