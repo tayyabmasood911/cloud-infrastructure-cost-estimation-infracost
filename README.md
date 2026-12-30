@@ -2,7 +2,6 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
 [![Domain](https://img.shields.io/badge/domain-FinOps--%26--Cloud--Economics-blueviolet?style=for-the-badge)]()
 [![Infracost](https://img.shields.io/badge/Infracost-v0.10%2B-0EA5E9?style=for-the-badge&logo=infracost)](https://www.infracost.io)
 [![Terraform](https://img.shields.io/badge/Terraform-v1.6%2B-7B42BC?style=for-the-badge&logo=terraform)](https://www.terraform.io)
