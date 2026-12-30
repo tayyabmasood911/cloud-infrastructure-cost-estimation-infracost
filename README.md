@@ -62,16 +62,17 @@ cloud-infrastructure-cost-estimation-infracost/
 ├── docs/
 │   └── architecture.svg           # High-clarity vector architecture visual (White theme)
 ├── scripts/
-│   ├── cost-threshold-check.py    # Python CLI parsing Infracost JSON against policy
-│   └── healthcheck.sh             # Runtime health verification script
+│   └── cost-threshold-check.py    # Python CLI parsing Infracost JSON against policy
 ├── terraform/
 │   └── environments/
 │       ├── production/            # Production AWS architecture (EKS, Aurora, ALB, NAT)
+│       │   ├── backend.tf.example
 │       │   ├── main.tf
 │       │   ├── outputs.tf
 │       │   ├── variables.tf
 │       │   └── versions.tf
 │       └── staging/               # Cost-optimized staging architecture
+│           ├── backend.tf.example
 │           ├── main.tf
 │           ├── outputs.tf
 │           ├── variables.tf
@@ -171,10 +172,10 @@ make test
 pytest tests/test_validation.py -v
 ```
 
-### Healthcheck Script
-Run the automated runtime health check:
+For Terraform formatting and validation:
 ```bash
-bash scripts/healthcheck.sh
+make fmt
+make validate
 ```
 
 ---

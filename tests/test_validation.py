@@ -1,6 +1,8 @@
 import os
-import unittest
 import subprocess
+import sys
+import unittest
+
 
 class TestComponentIntegrity(unittest.TestCase):
     def test_readme_exists(self):
@@ -12,8 +14,9 @@ class TestComponentIntegrity(unittest.TestCase):
     def test_ci_workflow_exists(self):
         self.assertTrue(os.path.exists(".github/workflows/ci.yml"), "CI workflow must be present")
 
-    def test_healthcheck_script_exists(self):
-        self.assertTrue(os.path.exists("scripts/healthcheck.sh"), "Healthcheck script must be present")
+    def test_backend_examples_exist(self):
+        self.assertTrue(os.path.exists("terraform/environments/production/backend.tf.example"))
+        self.assertTrue(os.path.exists("terraform/environments/staging/backend.tf.example"))
 
     def test_environment_template_exists(self):
         self.assertTrue(os.path.exists("config/production.env.example"), "Env template must be present")
@@ -39,7 +42,7 @@ class TestComponentIntegrity(unittest.TestCase):
             "scripts/cost-threshold-check.py",
             ".github/workflows/infracost.yml",
             "terraform/environments/production/main.tf",
-            "terraform/environments/staging/main.tf"
+            "terraform/environments/staging/main.tf",
         ]
         for m in manifests:
             self.assertTrue(os.path.exists(m), f"Manifest {m} must be present")
@@ -47,9 +50,18 @@ class TestComponentIntegrity(unittest.TestCase):
                 self.assertGreater(len(f.read().strip()), 0, f"Manifest {m} must not be empty")
 
     def test_cost_threshold_script_execution(self):
-        res = subprocess.run(["python", "scripts/cost-threshold-check.py"], capture_output=True, text=True)
-        self.assertEqual(res.returncode, 0, f"Script should exit 0 on simulation. Output: {res.stdout}")
+        env = dict(os.environ)
+        env["PYTHONIOENCODING"] = "utf-8"
+        res = subprocess.run(
+            [sys.executable, "scripts/cost-threshold-check.py"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=env,
+        )
+        self.assertEqual(res.returncode, 0, f"Script should exit 0 on simulation. Output: {res.stdout} {res.stderr}")
         self.assertIn("FinOps Cost Threshold Policy", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

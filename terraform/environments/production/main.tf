@@ -96,7 +96,7 @@ resource "aws_lb" "app" {
 resource "aws_iam_role" "eks_cluster" {
   name = "role-eks-cluster-${var.environment}"
   assume_role_policy = jsonencode({
-    Version = "2012-10-17"
+    Version   = "2012-10-17"
     Statement = [{ Action = "sts:AssumeRole", Effect = "Allow", Principal = { Service = "eks.amazonaws.com" } }]
   })
 }
@@ -121,7 +121,7 @@ resource "aws_eks_cluster" "prod" {
 resource "aws_iam_role" "eks_nodes" {
   name = "role-eks-nodes-${var.environment}"
   assume_role_policy = jsonencode({
-    Version = "2012-10-17"
+    Version   = "2012-10-17"
     Statement = [{ Action = "sts:AssumeRole", Effect = "Allow", Principal = { Service = "ec2.amazonaws.com" } }]
   })
 }
