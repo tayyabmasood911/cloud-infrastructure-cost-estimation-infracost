@@ -15,3 +15,9 @@ variable "vpc_cidr" {
   type        = string
   default     = "10.1.0.0/16"
 }
+
+variable "db_username" {
+  description = "Master username for staging PostgreSQL instance"
+  type        = string
+  default     = "stagingadmin"
+}

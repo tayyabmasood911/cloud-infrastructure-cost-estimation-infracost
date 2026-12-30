@@ -20,13 +20,14 @@ resource "aws_subnet" "staging_subnet" {
   tags       = { Name = "snet-${var.environment}-1" }
 }
 
-# Scaled down single RDS instance for staging
+# Scaled down single RDS instance for staging (password managed by AWS Secrets Manager)
 resource "aws_db_instance" "staging" {
-  allocated_storage   = 20
-  engine              = "postgres"
-  engine_version      = "15.4"
-  instance_class      = "db.t4g.micro"
-  username            = "stagingadmin"
-  password            = "StagingSecurePass123!"
-  skip_final_snapshot = true
+  allocated_storage           = 20
+  engine                      = "postgres"
+  engine_version              = "15.4"
+  instance_class              = "db.t4g.micro"
+  username                    = var.db_username
+  manage_master_user_password = true
+  storage_encrypted           = true
+  skip_final_snapshot         = true
 }

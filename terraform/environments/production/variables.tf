@@ -27,3 +27,9 @@ variable "node_desired_capacity" {
   type        = number
   default     = 3
 }
+
+variable "db_master_username" {
+  description = "Master username for Aurora PostgreSQL (password managed by AWS Secrets Manager)"
+  type        = string
+  default     = "dbadmin"
+}
